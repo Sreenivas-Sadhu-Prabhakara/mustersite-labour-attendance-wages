@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Offline muster roll and wage register app for construction sites &middot; Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for site supervisors and contractors: gang attendance with photo check-in, half and full day marking, and wages replayed from the rate in force on each day. Append-only, hash-chained, on-device only. Ships no wage rates.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Offline muster roll and wage register app for construction sites">
+<meta property="og:description" content="Mark the gang at the gate, correct a mistake without erasing it, and get a payout sheet replayed from the register. No server, no sync, no wage rates shipped.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">muster roll &amp; wages</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Construction &middot; India + Philippines</div>
+      <h1>MusterSite &mdash; labour attendance and wages for a construction site</h1>
+      <p class="lede">Mark the gang at the gate: full day, half day, absent, or on site with no work given. Take a photo if you want one. The entry is written into an append-only register that cannot be edited or deleted, and the payout sheet is worked out by replaying it &mdash; at the rate that was in force on each day, not the rate somebody typed in last week.</p>
+      <div class="who">
+        <span class="pill">Contractors and site supervisors keeping a muster roll and a wage register</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No sync, no server</span>
+        <span class="pill reg">Ships no wage rates</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>A site keeps two records every day: who was present, and what they are owed. On most small sites both live in a notebook and a WhatsApp thread, which is how a day goes missing and a week ends in an argument at the pay table.</p>
+        <p>MusterSite keeps the same two records on the supervisor&rsquo;s phone, offline. You pick a gang and a work date, and each worker gets one of four marks &mdash; <strong>full day</strong>, <strong>half day</strong>, <strong>absent</strong>, or <strong>on site, no work given</strong>. You can attach a worker photo or a gang photo. Then the entry is written, and that is the end of it: there is no edit button and no delete button anywhere in the app.</p>
+        <p>A mistake is fixed the way a bound register is corrected &mdash; by writing a <strong>new entry that supersedes the old one and says why</strong>. Both stay in the register, both appear in the muster roll, and the superseded one is marked. Nothing is ever quietly rewritten.</p>
+        <p>Wages are never stored. Every time you open the payout sheet, the app replays the standing entries for that period and works each day out again. A full day pays the daily rate; a half day pays half of it, rounded up to the paise or centavo so the rounding goes to the worker; overtime pays the hourly overtime figure you entered, also rounded up. Absence pays nothing. <strong>A day with no rate configured pays nothing at all &mdash; it reports &ldquo;no rate set&rdquo; and the sheet refuses to total</strong>, because a silent zero there is an unpaid worker.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Small contractors and site supervisors in India and the Philippines who are responsible for a muster roll and a wage register, often for migrant workers who have little recourse if a record is wrong, and who are working where the signal is not.</p>
+
+        <h2>Why this tool ships no wage rates</h2>
+        <p>Minimum wages for building and other construction work differ by state, by zone within a state, by skill category and by notification, and they are revised &mdash; in India commonly twice a year with the variable dearness allowance. A rate printed into an app is a wrong rate within months, and a wrong rate in a wage register is somebody&rsquo;s short payment.</p>
+        <p>So every rate is typed in on the device, against a notification reference you also type in, with the date it takes effect. Until you tick <em>&ldquo;I have checked this against the current notification&rdquo;</em>, the rate is shown as <strong>UNVERIFIED</strong> and every payout sheet built on it is stamped <strong>DRAFT</strong> and cannot be paid against. The skill category is your own label &mdash; mason, helper, bar bender &mdash; and the app never decides which category a worker falls in.</p>
+        <p>A rate card carries the date it takes effect, and the figure is copied onto each entry as it is written. A revision entered in March therefore cannot change what February&rsquo;s register says, and a payout week that spans a revision pays each day at the rate in force on that day.</p>
+
+        <h2>What the photo proves, and what it does not</h2>
+        <p>&ldquo;Ghost workers&rdquo; is the problem this kind of tool is usually sold against, and a selfie is the usual answer, so it is worth being exact about it.</p>
+        <p><strong>A photo is not proof of presence.</strong> A photo of a photo, a photo of a screen, or one person holding up another person&rsquo;s phone all defeat it. There is no face matching in this app and no liveness check, and adding either would not change the answer much.</p>
+        <p>What the photo gives you is a record taken at a stated time that <strong>cannot be swapped afterwards</strong>: the photograph&rsquo;s own sha256 is part of the entry, and the entry is part of a hash chain, so replacing the image breaks verification at that entry and the app names which one. Treat it as evidence to be weighed, never as identity, and never as proof that the worker stood on the site.</p>
+
+        <h2>Tamper-evident, exactly</h2>
+        <p>Each entry hashes the previous entry&rsquo;s hash together with its own contents &mdash; the worker, the gang, the work date, the recording time, the status, the overtime, the rate snapshot and the photo hash. &ldquo;Check the chain&rdquo; re-walks the whole register and either reports how many entries were re-hashed and matched, or names the exact book and entry where it breaks and what broke: a field altered, an entry missing or out of order, or an entry that does not follow the one before it.</p>
+        <p>That proves the file has not been altered since it was written on this device. It does <strong>not</strong> prove an entry was true when it was written, and it does not stop whoever holds the phone from writing a false entry in the first place. There is no signature and no second party.</p>
+
+        <h2>Two dates, never one</h2>
+        <p>The <strong>work date</strong> is asserted by the supervisor and is what the wage is calculated against. The <strong>recording time</strong> comes from the device clock and no form field can set it. Marking yesterday&rsquo;s attendance this evening is normal on a site with no signal, so it is allowed and flagged as a <em>late entry</em>, with both dates in the register and in every export. A work date in the future is refused outright.</p>
+
+        <h2>One worker, one gang, one day</h2>
+        <p>A second entry for a worker on a day already marked is refused, naming the gang, the device and the entry number that holds the first one. If the day really belongs to the other gang, you record a correction that says so. When two phones are brought together and both claim the same worker on the same day, the app does not pick a side: it reports the clash and <strong>the payout sheet refuses to total that day</strong> until a correction reconciles it.</p>
+
+        <h2>&ldquo;Syncing when signal returns&rdquo;</h2>
+        <p>There is no server, so there is nothing to sync with. What the app does instead is honest about itself: it writes the whole register, hashes and all, to a file you move yourself. The other device checks the chain on sight rather than trusting the file, and keeps the incoming book as its own chain. Nothing is ever shown as synced, delivered or sent on the strength of this app&rsquo;s own action &mdash; a message it writes for WhatsApp is marked <em>prepared</em>, and only you can mark it sent.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/mustersite-labour-attendance-wages.git
+cd mustersite-labour-attendance-wages
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # the register, wage and export rules
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+        <p>The app asks for the camera the first time you take a check-in photo. Refuse it and everything else still works; the register simply records that no photo was taken.</p>
+
+        <h2>A worked example</h2>
+        <p>A gang of two, a payout week from Monday, and a rate revision in the middle of it. The site office enters <code>mason 625.00 a day, in force from 01 Nov</code> and <code>mason 700.00 a day, in force from 03 Dec</code>, each with the notification reference it came from, and confirms both.</p>
+<pre><code>Mon 30 Nov  Ramu   Full day   625.00   (rate of 01 Nov)
+Tue 01 Dec  Ramu   Full day   625.00
+Wed 02 Dec  Ramu   Half day   312.50   half of 625.00
+Thu 03 Dec  Ramu   Full day   700.00   (revision in force)
+Thu 03 Dec  Sita   Full day   NO RATE SET - "bar bender" has no rate card
+
+Ramu   days worked 3.5          TOTAL  2,262.50
+Sita   days worked 1            TOTAL  NOT COMPUTED
+SHEET TOTAL  NOT COMPUTED - a day in it has no rate set</code></pre>
+        <p>The sheet will not total until a rate card exists for <code>bar bender</code> and the day is recorded against it. Ramu&rsquo;s own figures are still shown; one missing rate does not hide the rest.</p>
+        <p>If the office now enters a third card for masons backdated to November, nothing above changes. Each entry already carries the rate it was written with.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>Four marks, one tap each</h3>
+          <p>Full day, half day, absent, and on site with no work given &mdash; which is recorded as its own thing and pays nothing, because whether an idle-time payment is due is a contract question, not an app question.</p>
+        </div>
+        <div class="feat">
+          <h3>Append-only register</h3>
+          <p>No edit path, no delete path, no back-dating. A correction is a new entry that supersedes the old one and carries a reason; both stay, visibly marked.</p>
+        </div>
+        <div class="feat">
+          <h3>Hash chain you can check</h3>
+          <p>sha256 over the previous hash and the entry&rsquo;s own contents, photo hash included. Verification names the book and the entry where it breaks.</p>
+        </div>
+        <div class="feat">
+          <h3>Rate snapshots</h3>
+          <p>The rate in force on the work date is copied onto the entry, so a later revision can never rewrite a wage already recorded.</p>
+        </div>
+        <div class="feat">
+          <h3>No rate, no figure</h3>
+          <p>A day with no rate configured reports &ldquo;no rate set&rdquo; and blocks the total. It never contributes a quiet 0.00.</p>
+        </div>
+        <div class="feat">
+          <h3>Whole paise, never floats</h3>
+          <p>Every amount is a whole number of paise or centavos. The half-day and overtime rounding rule is stated, rounds in the worker&rsquo;s favour, and is tested.</p>
+        </div>
+        <div class="feat">
+          <h3>Muster roll and wage register exports</h3>
+          <p>CSV and plain text, each headed with the chain result and with the fact that the layout is this tool&rsquo;s own, not a prescribed form.</p>
+        </div>
+        <div class="feat">
+          <h3>Offline from top to bottom</h3>
+          <p>No account, no server, no network call of any kind. The bundled font means not even a glyph is fetched.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It <strong>ships no wage rates and no skill classification</strong>, and it will not guess one. Rates, overtime figures, notification references and effective dates are all entered on the device, and an unconfirmed rate structurally blocks payment: the sheet is stamped DRAFT until the operator confirms each figure against the current notification.</p>
+        <p>The muster roll, wage register, payout sheet and transfer file layouts are <strong>this tool&rsquo;s own working layouts</strong>, kept in one source file. They are <strong>not</strong> prescribed forms and <strong>not</strong> published register formats. Check them against the current prescribed register or form, and against your own contract, before filing anything or relying on it.</p>
+        <p>In India the muster roll and wage register for building and other construction workers are statutory records under the <strong>Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Act, 1996</strong> and its rules, with rates notified under the <strong>Minimum Wages Act, 1948</strong>. In the Philippines wage and time records are required under the <strong>Labor Code</strong> and DOLE regulations, with rates set by the <strong>Regional Tripartite Wages and Productivity Boards</strong>. This app reproduces no prescribed register and <strong>does not make anyone compliant</strong> with either regime. No rule number, register format, wage rate or penalty figure is quoted here, because none can be stated with confidence for every state and region.</p>
+        <p>There is <strong>no cloud sync and no backend</strong>. An export is a file handed to you; until you have moved it off the device yourself, the register exists only on that phone, and if the phone is lost, wiped or reset the register goes with it. Two devices never merge into one chain: each keeps its own, and a worker claimed by two gangs on one day is reported for a human to reconcile.</p>
+        <p>The app <strong>never sends a message</strong>. It prepares the text and hands it to you; you send it from your own WhatsApp or SMS, under your own name. A message is tracked as <em>prepared</em>, and marked sent only when you say you sent it.</p>
+        <p><strong>A photo is not proof of presence</strong>, and this app does not claim otherwise. It is not face recognition, not a liveness check, not an identity check, and not a biometric system.</p>
+        <p>Worker names, photographs and wage figures are <strong>sensitive personal data</strong>. They stay in one file in the app&rsquo;s own private storage on that phone, and nothing is sent anywhere. Anyone who can unlock the phone, or who takes a backup of it, can read them. Export file names carry a date range and never a worker&rsquo;s name or number, and a stored photo is named after its own hash.</p>
+        <p>It is a record of attendance and of what the entered rates come to &mdash; not a payroll package, not a statutory filing tool, not a provident fund or SSS calculator, and not legal advice.</p>
+        <p><strong>Attendance for a skilling or TVET batch</strong>, with QR and geofence check-in, is a different job with different records: see the sibling tool <a href="https://sreenivas-sadhu-prabhakara.github.io/audit-grade-attendance-qr-selfie/">audit-grade-attendance-qr-selfie</a> for that. This one is for site labour and wages.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME &middot; open-source tool for MSMEs in India &amp; the Philippines &middot; MIT</span>
+    <span><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/mustersite-labour-attendance-wages">Source</a> &middot; <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+name: mustersite
+description: "Offline muster roll and wage register for construction sites: gang attendance with photo check-in, hash-chained append-only log, and wages replayed from the rate in force on each day. On-device only."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see the README.
+  crypto: ^3.0.6            # sha256 for the tamper-evident chain
+  image_picker: ^1.2.0      # camera for the check-in photo
+  path_provider: ^2.1.5     # the app's own folder for the register file
+  share_plus: ^13.3.1       # hand an export or a prepared message to the user
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Bundled so the app never asks a font server for a glyph. Roboto ships with
+  # the Flutter SDK under the Apache 2.0 licence in fonts/LICENSE-Roboto.txt.
+  #
+  # The family MUST be called "Roboto": the web engine downloads its own copy of
+  # Roboto from fonts.gstatic.com whenever no asset font by that name is
+  # registered, whatever font the theme actually asks for. Renaming this family
+  # reintroduces an outbound request on the first frame. Proven by the browser
+  # check in the README, which asserts zero external requests.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: fonts/Roboto-Regular.ttf
+        - asset: fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: fonts/Roboto-Bold.ttf
+          weight: 700
