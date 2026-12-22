@@ -304,7 +304,7 @@ String payoutSheetText(PayoutSheet sheet, {String siteName = ''}) {
     ..writeln('')
     ..writeln(kPhotoEvidence)
     ..writeln('')
-    ..writeln(kStatutoryNote);
+    ..writeln(statutoryNoteFor(sheet.range));
   return b.toString();
 }
 

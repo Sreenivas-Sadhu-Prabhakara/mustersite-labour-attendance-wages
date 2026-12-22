@@ -4,6 +4,8 @@
 /// Pure Dart: nothing in `lib/domain/` imports Flutter.
 library;
 
+import 'day.dart';
+
 /// Shown wherever a register or export layout appears.
 ///
 /// Every column order and file layout this tool produces lives in exactly one
@@ -38,13 +40,43 @@ const String kRateDisclosure =
     'rate here was typed in on this device. Check the current notification for '
     'your state or region before you pay against it.';
 
-/// The statutory frame, named without inventing anything about it.
-const String kStatutoryNote =
-    'In India the muster roll and wage register for building and other '
-    'construction workers are statutory records under the Building and Other '
-    'Construction Workers (Regulation of Employment and Conditions of Service) '
-    'Act, 1996 and its rules, with rates notified under the Minimum Wages Act, '
-    '1948. In the Philippines wage and time records are required under the '
+/// The day the four labour codes replaced the Building and Other Construction
+/// Workers Act, 1996 and the Minimum Wages Act, 1948 in India.
+/// https://www.cyrilshroff.com/wp-content/uploads/2026/05/Client-Alert-Labour-Codes-Implementation-of-Rules.pdf
+const Day kLabourCodesFrom = Day(2025, 11, 21);
+
+/// Form numbers and the 5 years: Code on Wages (Central) Rules, 2026, in force
+/// 8 May 2026.
+/// https://www.taxmann.com/post/blog/wages-central-rules-2026-code-on-wages-chapter-wise-guide/
+const String _indiaNow =
+    'In India, for work from 21 Nov 2025, muster rolls and wage registers are '
+    'kept under the Code on Wages, 2019 and the Occupational Safety, Health '
+    'and Working Conditions Code, 2020, on your State\'s forms, with minimum '
+    'wages notified under the Code on Wages. The central wage rules of 8 May '
+    '2026 use Form I (employees), Form IV (wages) and Form IX (attendance and '
+    'muster roll), kept for 5 years after the last entry; your State\'s rules '
+    'can differ. ';
+
+const String _indiaBefore =
+    'In India, for work up to 20 Nov 2025, the muster roll and wage register '
+    'for building and other construction workers fall under the Building and '
+    'Other Construction Workers (Regulation of Employment and Conditions of '
+    'Service) Act, 1996 and its rules, with rates notified under the Minimum '
+    'Wages Act, 1948. Both Acts were repealed on 21 Nov 2025. ';
+
+const String _philippinesAndLimits =
+    'In the Philippines wage and time records are required under the '
     'Labor Code and DOLE regulations, with rates set by the Regional Tripartite '
     'Wages and Productivity Boards. This tool does not reproduce any prescribed '
     'register and does not make anyone compliant with either regime.';
+
+/// The statutory frame, for screens that are not about one period.
+const String kStatutoryNote = '$_indiaNow$_indiaBefore$_philippinesAndLimits';
+
+/// The statutory frame for work dates in [range]: the law in force on those
+/// days, or both when the period crosses [kLabourCodesFrom].
+String statutoryNoteFor(DayRange range) => <String>[
+  if (range.end.compareTo(kLabourCodesFrom) >= 0) _indiaNow,
+  if (range.start.compareTo(kLabourCodesFrom) < 0) _indiaBefore,
+  _philippinesAndLimits,
+].join();

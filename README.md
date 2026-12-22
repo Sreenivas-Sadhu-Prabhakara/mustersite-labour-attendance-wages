@@ -45,15 +45,17 @@ if a record is wrong — and who work where there is no signal.
 
 | What | Named rule | What this tool does |
 |---|---|---|
-| Muster roll and wage register are statutory records (IN) | Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Act, 1996, and the rules made under it | Treats both as append-only records: no edit, no delete, no back-dating, corrections by superseding entry only. **No prescribed register format is reproduced** — no rule number or form number is quoted, because they vary by state rule set and cannot be stated with confidence here. |
-| Minimum wages for construction work (IN) | Minimum Wages Act, 1948, and the notifications made under it by each state | Ships **no rates**. Every rate is entered on the device with the notification reference and the date it takes effect, and is marked UNVERIFIED until the operator confirms it. |
+| Muster roll and wage register are statutory records (IN), work from 21 November 2025 | Code on Wages, 2019 and Occupational Safety, Health and Working Conditions (OSH) Code, 2020 ([in force 21 November 2025](https://www.cyrilshroff.com/wp-content/uploads/2026/05/Client-Alert-Labour-Codes-Implementation-of-Rules.pdf)), on your State's forms. The [central wage rules of 8 May 2026](https://www.taxmann.com/post/blog/wages-central-rules-2026-code-on-wages-chapter-wise-guide/) use Form I (employees), Form IV (wages) and Form IX (attendance and muster roll), kept 5 years after the last entry | Treats both as append-only records: no edit, no delete, no back-dating, corrections by superseding entry only. **No prescribed register format is reproduced.** |
+| The same records (IN), work up to 20 November 2025 | Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Act, 1996, and the rules made under it; repealed on 21 November 2025 by [section 143 of the OSH Code](https://dgfasli.gov.in/public/Admin/Cms/AllPdf/OSH_Gazette.pdf) | Same treatment. The payout sheet names the law in force on the days it covers. |
+| Minimum wages for construction work (IN) | Code on Wages, 2019, and each State's notifications, for work from 21 November 2025 ([PRS, central rules of 8 May 2026](https://prsindia.org/billtrack/code-on-wages-central-rules-2026)); Minimum Wages Act, 1948, for work up to 20 November 2025 | Ships **no rates**. Every rate is entered on the device with the notification reference and the date it takes effect, and is marked UNVERIFIED until the operator confirms it. |
 | Wage and time records (PH) | Labor Code of the Philippines and the DOLE regulations under it | Same treatment: append-only records, rates entered by the operator. |
 | Wage rates (PH) | Wage orders of the Regional Tripartite Wages and Productivity Boards | Ships **no rates**; the board/wage-order reference is a free-text field the operator fills. |
 | Overtime premium | Set by statute and by contract, and different in each country | Not derived. The operator enters an overtime rate per hour; with none entered, a day with overtime minutes reports NO OVERTIME RATE SET and will not total. |
 
-No section number, rule number, form number, wage rate, deadline or penalty figure is
-stated anywhere in this tool or this README. Where one would be needed, it is a field
-the operator fills in, labelled with where to check it.
+No wage rate or penalty figure is stated anywhere in this tool or this README. Where a
+rate would be needed, it is a field the operator fills in, labelled with where to check it.
+The form numbers and the 5 years above are the central ones; your State's rules can differ,
+and most private sites follow their State's.
 
 ## Install and run
 
@@ -101,7 +103,7 @@ glyphs it thinks are not covered, and one em dash is enough to trigger it.
   `roster.dart`, `outbox.dart`.
 - `lib/data/` — the one JSON file on the device, the camera, the share sheet.
 - `lib/ui/` — the screens.
-- `test/` — 120 tests, including the chain broken by mutating a stored entry, a payout
+- `test/` — 121 tests, including the chain broken by mutating a stored entry, a payout
   week spanning a rate change, and the guard that keeps every UI string ASCII.
 
 ### Dependencies, and why each one is here

@@ -157,6 +157,32 @@ void main() {
       expect(text, contains('SHEET TOTAL: INR 2,042.50'));
     });
 
+    test('names the law in force on the days it covers', () {
+      String textFor(Day start, Day end) => payoutSheetText(
+        PayoutSheet.build(
+          weekRegister(),
+          range: DayRange(start, end),
+          currency: Currency.inr,
+        ),
+      );
+      const oldAct = 'Minimum Wages Act, 1948';
+      const code = 'Code on Wages, 2019';
+
+      final before = textFor(const Day(2025, 11, 14), const Day(2025, 11, 20));
+      expect(before, contains(oldAct));
+      expect(before, isNot(contains(code)));
+
+      final after = textFor(const Day(2025, 11, 21), const Day(2025, 11, 27));
+      expect(after, contains(code));
+      expect(after, isNot(contains(oldAct)));
+
+      final across = textFor(const Day(2025, 11, 20), const Day(2025, 11, 21));
+      expect(across, contains(code));
+      expect(across, contains(oldAct));
+
+      expect(kStatutoryNote, allOf(contains(code), contains(oldAct)));
+    });
+
     test('says NOT COMPUTED and why, rather than a total', () {
       final r = add(
         emptyRegister(),
