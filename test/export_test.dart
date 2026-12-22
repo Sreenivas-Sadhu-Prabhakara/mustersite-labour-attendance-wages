@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mustersite/domain/day.dart';
 import 'package:mustersite/domain/disclosures.dart';
@@ -181,6 +183,20 @@ void main() {
       expect(across, contains(oldAct));
 
       expect(kStatutoryNote, allOf(contains(code), contains(oldAct)));
+      expect(after, contains('a State with no new rules yet keeps its old'));
+      expect(after, isNot(contains('Philippines')));
+    });
+
+    test('a sheet in pesos names Philippine law and no Indian law', () {
+      final text = payoutSheetText(
+        PayoutSheet.build(
+          weekRegister(),
+          range: const DayRange(Day(2026, 11, 30), Day(2026, 12, 6)),
+          currency: Currency.php,
+        ),
+      );
+      expect(text, contains('Labor Code'));
+      expect(text, isNot(contains('India')));
     });
 
     test('says NOT COMPUTED and why, rather than a total', () {
@@ -274,6 +290,27 @@ void main() {
       final report = readRegisterJson(text, r);
       expect(report.newEntries, 0);
       expect(report.ok, isTrue);
+    });
+
+    test('keeps a name with accents or in Devanagari through the file', () {
+      const names = <String>['Mu\u00f1oz', '\u0930\u093e\u092e\u0942'];
+      var r = emptyRegister();
+      for (final n in names) {
+        r = add(
+          r,
+          now: at(2026, 11, 30, 18),
+          workDate: const Day(2026, 11, 30),
+          workerId: n,
+          workerName: n,
+          status: DayStatus.fullDay,
+        );
+      }
+      final bytes = exportBytes(
+        exportRegisterJson(r, now: at(2026, 12, 1, 9), currency: Currency.php),
+      );
+      final report = readRegisterJson(utf8.decode(bytes), emptyRegister());
+      expect(report.ok, isTrue, reason: report.summary);
+      expect(report.entries.map((e) => e.workerName), names);
     });
 
     test(

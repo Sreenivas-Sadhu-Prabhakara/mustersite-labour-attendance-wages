@@ -10,6 +10,8 @@ library;
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../domain/export.dart';
+
 /// Opens the share sheet with [text]. Returns a problem to show, or null.
 Future<String?> shareText(String text, {String subject = ''}) async {
   try {
@@ -33,7 +35,7 @@ Future<String?> shareTextFile(
 }) async {
   try {
     final file = XFile.fromData(
-      Uint8List.fromList(content.codeUnits),
+      exportBytes(content),
       name: fileName,
       mimeType: mimeType,
     );

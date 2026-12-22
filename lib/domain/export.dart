@@ -10,6 +10,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'day.dart';
 import 'disclosures.dart';
@@ -21,6 +22,10 @@ import 'wages.dart';
 /// The version tag written into the transfer file. Bump it if the layout below
 /// ever changes shape, so an older file is refused rather than misread.
 const String registerFormat = 'mustersite.register.v1';
+
+/// The bytes of an exported file. UTF-8, so a worker's name with an accent or in
+/// an Indian script arrives as written and a transfer file matches its hashes.
+Uint8List exportBytes(String content) => utf8.encode(content);
 
 String _csvCell(Object? value) {
   final s = value?.toString() ?? '';
@@ -304,7 +309,7 @@ String payoutSheetText(PayoutSheet sheet, {String siteName = ''}) {
     ..writeln('')
     ..writeln(kPhotoEvidence)
     ..writeln('')
-    ..writeln(statutoryNoteFor(sheet.range));
+    ..writeln(statutoryNoteFor(sheet.range, sheet.currency));
   return b.toString();
 }
 
